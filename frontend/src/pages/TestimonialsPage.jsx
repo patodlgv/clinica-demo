@@ -1,105 +1,165 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Star, 
   Quote,
   MessageCircle,
   Calendar,
-  ArrowRight,
-  Clock
+  CheckCircle2,
+  Filter
 } from 'lucide-react';
 import { TESTIMONIALS, BEFORE_AFTER_CASES, CLINIC_INFO } from '../data/mock';
 
 const TestimonialsPage = () => {
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const filters = [
+    { id: 'all', label: 'Todos' },
+    { id: 'estetica', label: 'Estética' },
+    { id: 'ortodoncia', label: 'Ortodoncia' },
+    { id: 'implantes', label: 'Implantes' },
+    { id: 'infantil', label: 'Infantil' }
+  ];
+
+  const treatmentMap = {
+    'Diseño de Sonrisa': 'estetica',
+    'Blanqueamiento': 'estetica',
+    'Alineadores Invisibles': 'ortodoncia',
+    'Ortodoncia': 'ortodoncia',
+    'Implante Dental': 'implantes',
+    'Odontología Infantil': 'infantil',
+    'Urgencia Dental': 'urgencias'
+  };
+
+  const filteredTestimonials = activeFilter === 'all' 
+    ? TESTIMONIALS 
+    : TESTIMONIALS.filter(t => treatmentMap[t.treatment] === activeFilter);
+
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-[var(--bg-primary)] py-16 lg:py-20">
+      <section className="section bg-white">
         <div className="container">
           <div className="max-w-3xl">
-            <p className="body-small uppercase tracking-widest mb-4 text-[var(--accent-gold)]">
+            <p className="text-caption text-[var(--color-accent)] mb-4">
               Testimonios
             </p>
-            <h1 className="hero-medium mb-6">
-              Experiencias de Nuestros Pacientes
+            <h1 className="text-h1 mb-6">
+              Historias reales de sonrisas transformadas
             </h1>
-            <p className="body-large">
-              La confianza se construye con resultados. Conoce las historias de pacientes que transformaron su sonrisa y su confianza en Áurea Dental.
+            <p className="text-body-lg">
+              La confianza de nuestros pacientes es nuestro mayor logro. Conoce sus experiencias y resultados.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Trust Indicators */}
-      <section className="bg-[var(--bg-secondary)] py-10">
+      {/* Trust Metrics */}
+      <section className="section-sm bg-[var(--bg-secondary)]">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div className="grid grid-cols-3 gap-8 text-center">
             <div>
-              <p className="text-4xl font-light text-[var(--text-primary)] mb-2">500+</p>
-              <p className="body-regular">Pacientes satisfechos</p>
-            </div>
-            <div>
-              <div className="flex items-center justify-center gap-1 mb-2">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={24} className="fill-[var(--accent-gold)] text-[var(--accent-gold)]" />
-                ))}
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <div className="flex items-center gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={20} className="fill-[var(--color-accent)] text-[var(--color-accent)]" />
+                  ))}
+                </div>
               </div>
-              <p className="body-regular">Calificación promedio</p>
+              <p className="text-3xl font-bold text-[var(--text-primary)]">{CLINIC_INFO.googleRating}/5</p>
+              <p className="text-sm text-[var(--text-muted)]">Calificación en Google</p>
             </div>
             <div>
-              <p className="text-4xl font-light text-[var(--text-primary)] mb-2">15+</p>
-              <p className="body-regular">Años de experiencia</p>
+              <p className="text-3xl font-bold text-[var(--text-primary)] mb-2">{CLINIC_INFO.totalReviews}+</p>
+              <p className="text-sm text-[var(--text-muted)]">Reseñas verificadas</p>
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-[var(--text-primary)] mb-2">{CLINIC_INFO.yearsExperience}+</p>
+              <p className="text-sm text-[var(--text-muted)]">Años de experiencia</p>
             </div>
           </div>
+          <p className="text-xs text-center text-[var(--text-muted)] mt-4">
+            Basado en reseñas públicas de Google Maps
+          </p>
         </div>
       </section>
 
-      {/* Testimonials Grid */}
-      <section className="bg-[var(--bg-primary)] py-16 lg:py-20">
+      {/* Testimonials */}
+      <section className="section bg-white">
         <div className="container">
-          <h2 className="heading-1 mb-12">Lo Que Dicen Nuestros Pacientes</h2>
-          
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+            <h2 className="text-h2">Lo que dicen nuestros pacientes</h2>
+            
+            {/* Filters */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <Filter size={16} className="text-[var(--text-muted)]" />
+              {filters.map(filter => (
+                <button
+                  key={filter.id}
+                  onClick={() => setActiveFilter(filter.id)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                    activeFilter === filter.id
+                      ? 'bg-[var(--color-primary)] text-white'
+                      : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]'
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((testimonial) => (
+            {filteredTestimonials.map((testimonial) => (
               <div
                 key={testimonial.id}
-                className="bg-[var(--bg-secondary)] p-8 flex flex-col"
+                className="card p-6"
               >
-                <Quote size={32} strokeWidth={1} className="text-[var(--accent-gold)] mb-4" />
+                <Quote size={28} strokeWidth={1.5} className="text-[var(--color-accent)] mb-4" />
                 
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} size={14} className="fill-[var(--accent-gold)] text-[var(--accent-gold)]" />
+                    <Star key={i} size={14} className="fill-[var(--color-accent)] text-[var(--color-accent)]" />
                   ))}
                 </div>
 
-                <p className="body-regular mb-6 flex-grow italic">
+                <p className="text-body mb-6 italic leading-relaxed">
                   "{testimonial.quote}"
                 </p>
 
-                <div className="pt-4 border-t border-[var(--border-light)]">
-                  <p className="font-medium text-[var(--text-primary)]">{testimonial.name}</p>
-                  <p className="body-small">{testimonial.treatment}</p>
+                <div className="flex items-center justify-between pt-4 border-t border-[var(--border-light)]">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="font-semibold text-[var(--text-primary)]">{testimonial.name}</p>
+                      {testimonial.verified && (
+                        <CheckCircle2 size={14} className="text-green-500" />
+                      )}
+                    </div>
+                    <p className="text-xs text-[var(--text-muted)]">{testimonial.treatment}</p>
+                  </div>
+                  <span className="text-xs text-[var(--text-muted)]">{testimonial.date}</span>
                 </div>
-
-                {testimonial.placeholder && (
-                  <p className="body-small mt-4 text-[var(--text-light)]">
-                    [Testimonio placeholder para demo]
-                  </p>
-                )}
               </div>
             ))}
           </div>
+
+          {filteredTestimonials.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-body text-[var(--text-muted)]">
+                No hay testimonios para este filtro. Prueba con otra categoría.
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
       {/* Before & After Cases */}
-      <section className="bg-[var(--bg-secondary)] py-16 lg:py-20">
+      <section className="section bg-[var(--bg-secondary)]">
         <div className="container">
-          <div className="max-w-3xl mb-12">
-            <h2 className="heading-1 mb-4">Casos de Transformación</h2>
-            <p className="body-large">
-              Cada sonrisa cuenta una historia. Estos son algunos ejemplos de cómo nuestros tratamientos han cambiado la vida de nuestros pacientes.
+          <div className="max-w-3xl mb-10">
+            <h2 className="text-h2 mb-4">Casos de transformación</h2>
+            <p className="text-body-lg">
+              Resultados reales de tratamientos realizados en nuestra clínica. Cada sonrisa cuenta una historia de confianza y transformación.
             </p>
           </div>
 
@@ -107,96 +167,74 @@ const TestimonialsPage = () => {
             {BEFORE_AFTER_CASES.map((caseItem) => (
               <div
                 key={caseItem.id}
-                className="bg-[var(--bg-primary)]"
+                className="card overflow-hidden"
               >
-                {/* Placeholder for before/after images */}
-                <div className="aspect-[4/3] bg-[var(--bg-subtle)] flex items-center justify-center">
-                  <div className="text-center p-6">
-                    <p className="body-small text-[var(--text-light)] mb-2">
-                      [Espacio para fotografías]
-                    </p>
-                    <p className="body-small text-[var(--text-light)]">
-                      Antes / Después
-                    </p>
+                {/* Before/After Images */}
+                <div className="relative">
+                  <div className="grid grid-cols-2">
+                    <div className="aspect-square relative">
+                      <img 
+                        src={caseItem.beforeImage} 
+                        alt={`Antes - ${caseItem.title}`}
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute bottom-2 left-2 px-2 py-1 bg-black/70 text-white text-xs rounded">
+                        Antes
+                      </span>
+                    </div>
+                    <div className="aspect-square relative">
+                      <img 
+                        src={caseItem.afterImage} 
+                        alt={`Después - ${caseItem.title}`}
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute bottom-2 right-2 px-2 py-1 bg-[var(--color-accent)] text-white text-xs rounded">
+                        Después
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                <div className="p-6">
-                  <h3 className="heading-3 mb-2">{caseItem.title}</h3>
-                  <p className="body-regular mb-4">{caseItem.description}</p>
+                <div className="p-5">
+                  <h3 className="font-semibold text-[var(--text-primary)] mb-2">{caseItem.title}</h3>
+                  <p className="text-sm text-[var(--text-secondary)] mb-4">{caseItem.description}</p>
                   
-                  <div className="flex items-center gap-4 pt-4 border-t border-[var(--border-light)]">
-                    <div>
-                      <p className="body-small text-[var(--text-light)]">Tratamiento</p>
-                      <p className="text-sm font-medium text-[var(--text-primary)]">{caseItem.treatment}</p>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Clock size={14} className="text-[var(--text-light)]" />
-                      <p className="body-small">{caseItem.duration}</p>
-                    </div>
+                  <div className="flex items-center justify-between text-sm pt-4 border-t border-[var(--border-light)]">
+                    <span className="text-[var(--text-muted)]">{caseItem.treatment}</span>
+                    <span className="text-[var(--text-muted)]">{caseItem.duration}</span>
                   </div>
-
-                  {caseItem.placeholder && (
-                    <p className="body-small mt-4 text-[var(--text-light)]">
-                      [Caso placeholder para demo]
-                    </p>
-                  )}
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 text-center">
-            <p className="body-regular mb-4 italic">
-              "Cada caso es único. Los resultados pueden variar según las condiciones individuales de cada paciente."
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Video Testimonials Placeholder */}
-      <section className="bg-[var(--bg-primary)] py-16 lg:py-20">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="heading-1 mb-6">Testimonios en Video</h2>
-            <p className="body-large mb-8">
-              Próximamente compartiremos videos de nuestros pacientes contando su experiencia en Áurea Dental.
-            </p>
-            <div className="aspect-video bg-[var(--bg-secondary)] flex items-center justify-center">
-              <div className="text-center">
-                <p className="body-regular text-[var(--text-secondary)] mb-2">
-                  [Espacio reservado para testimonios en video]
-                </p>
-                <p className="body-small text-[var(--text-light)]">
-                  Próximamente
-                </p>
-              </div>
-            </div>
-          </div>
+          <p className="text-center text-sm text-[var(--text-muted)] mt-8 italic">
+            Los resultados pueden variar según las condiciones individuales de cada paciente.
+          </p>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="bg-[var(--bg-secondary)] py-16 lg:py-20">
+      <section className="section bg-[var(--color-accent-bg)]">
         <div className="container">
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="heading-1 mb-6">Escribe Tu Propia Historia</h2>
-            <p className="body-large mb-8">
-              Únete a los cientos de pacientes que han transformado su sonrisa con nosotros. Tu primera consulta es el primer paso hacia la sonrisa que siempre quisiste.
+            <h2 className="text-h2 mb-4">Escribe tu propia historia</h2>
+            <p className="text-body-lg mb-8">
+              Únete a los cientos de pacientes que han transformado su sonrisa. Tu primera consulta es el primer paso.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=Hola,%20vi%20los%20testimonios%20y%20me%20gustaría%20agendar%20una%20cita`}
+                href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hola, vi los testimonios y me gustaría agendar una cita.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp"
+                className="btn btn-whatsapp btn-lg"
               >
-                <MessageCircle size={18} />
+                <MessageCircle size={20} />
                 Agendar por WhatsApp
               </a>
-              <Link to="/#agendar" className="btn-primary">
-                <Calendar size={18} />
-                Agendar en Línea
+              <Link to="/#agendar" className="btn btn-primary btn-lg">
+                <Calendar size={20} />
+                Ver disponibilidad
               </Link>
             </div>
           </div>
