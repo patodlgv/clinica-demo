@@ -11,99 +11,138 @@ import {
   Phone,
   Star,
   ChevronRight,
-  MessageCircle
+  MessageCircle,
+  CheckCircle2,
+  Sparkles,
+  AlertCircle,
+  Users
 } from 'lucide-react';
-import { CLINIC_INFO, SERVICES, TESTIMONIALS, IMAGES } from '../data/mock';
+import { CLINIC_INFO, SERVICES, TESTIMONIALS, IMAGES, FIRST_VISIT_STEPS, TRUST_BADGES } from '../data/mock';
 import AppointmentForm from '../components/shared/AppointmentForm';
 
 const HomePage = () => {
   const featuredServices = SERVICES.slice(0, 4);
   const featuredTestimonials = TESTIMONIALS.slice(0, 3);
 
-  const whyUsFeatures = [
+  const whatsappMessage = encodeURIComponent(
+    `Hola, quiero agendar una valoración en Áurea Dental. Mi nombre es ___, busco ___, mi disponibilidad es ___.`
+  );
+
+  const quickCards = [
+    {
+      icon: AlertCircle,
+      title: "Urgencias Hoy",
+      description: "Atención el mismo día para dolor o emergencias",
+      link: "/servicios#urgencias",
+      highlight: true
+    },
+    {
+      icon: Sparkles,
+      title: "Estética Dental",
+      description: "Blanqueamiento, carillas, diseño de sonrisa",
+      link: "/servicios#estetica"
+    },
     {
       icon: Shield,
-      title: 'Experiencia Certificada',
-      description: 'Más de 15 años transformando sonrisas con especialistas certificados.'
+      title: "Planes de Pago",
+      description: "Meses sin intereses y opciones flexibles",
+      link: "/servicios#planes"
     },
     {
-      icon: Zap,
-      title: 'Tecnología de Punta',
-      description: 'Equipos de última generación para diagnósticos precisos y tratamientos eficientes.'
-    },
-    {
-      icon: Heart,
-      title: 'Trato Humano',
-      description: 'Entendemos tus preocupaciones y creamos un ambiente de confianza y tranquilidad.'
-    },
-    {
-      icon: Clock,
-      title: 'Puntualidad',
-      description: 'Respetamos tu tiempo. Citas puntuales y tiempos de espera mínimos.'
+      icon: MapPin,
+      title: "San Pedro, N.L.",
+      description: "Fácil acceso y estacionamiento",
+      link: "/#ubicacion"
     }
   ];
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="bg-[var(--bg-primary)] py-20 lg:py-28">
+      {/* ========================================
+          HERO SECTION - Premium
+          ======================================== */}
+      <section className="bg-white section-lg relative overflow-hidden">
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            
+            {/* Left Content */}
             <div className="animate-fade-in-up">
-              <p className="body-small uppercase tracking-widest mb-4 text-[var(--accent-gold)]">
-                Odontología integral y estética
-              </p>
-              <h1 className="hero-large mb-6">
-                Tu sonrisa, en manos de expertos con agenda digital 24/7
+              {/* Trust Badges */}
+              <div className="flex flex-wrap items-center gap-4 mb-6">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-secondary)] rounded-full">
+                  <Star size={14} className="fill-[var(--color-accent)] text-[var(--color-accent)]" />
+                  <span className="text-sm font-semibold text-[var(--text-primary)]">
+                    {CLINIC_INFO.googleRating}/5
+                  </span>
+                  <span className="text-xs text-[var(--text-muted)]">
+                    · {CLINIC_INFO.totalReviews} reseñas
+                  </span>
+                </div>
+                <span className="text-sm text-[var(--text-muted)]">
+                  {CLINIC_INFO.city}, {CLINIC_INFO.state}
+                </span>
+              </div>
+
+              {/* Headline */}
+              <h1 className="text-display mb-6">
+                Tu sonrisa merece
+                <span className="block text-[var(--color-accent)]">atención de excelencia</span>
               </h1>
-              <p className="body-large mb-8">
-                En Áurea Dental combinamos atención médica de excelencia con la comodidad de agendar tu cita en cualquier momento. Tecnología avanzada y trato humano para pacientes que valoran su tiempo y su salud.
+
+              {/* Subheadline */}
+              <p className="text-body-lg mb-8 max-w-lg">
+                Odontología estética y clínica con tecnología de punta, especialistas certificados y un trato que te hará sentir en confianza.
               </p>
-              
+
+              {/* CTAs */}
               <div className="flex flex-col sm:flex-row gap-4 mb-6">
                 <a
-                  href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=Hola,%20me%20gustaría%20agendar%20una%20cita%20en%20Áurea%20Dental`}
+                  href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-whatsapp"
+                  className="btn btn-whatsapp btn-lg"
                 >
-                  <MessageCircle size={18} />
+                  <MessageCircle size={20} />
                   Agendar por WhatsApp
                 </a>
                 <a
                   href="#agendar"
-                  className="btn-primary"
+                  className="btn btn-secondary btn-lg"
                 >
-                  <Calendar size={18} />
-                  Agendar en Línea
+                  <Calendar size={20} />
+                  Ver disponibilidad
                 </a>
               </div>
-              
-              <p className="body-small">
-                Respuesta rápida en horario laboral • Sin compromiso
+
+              {/* Microcopy */}
+              <p className="text-body-sm flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-green-600" />
+                Respuesta en menos de 2 horas en horario laboral
               </p>
             </div>
 
+            {/* Right - Image */}
             <div className="relative">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
                 <img
                   src={IMAGES.hero}
-                  alt="Clínica dental moderna Áurea Dental"
+                  alt="Clínica dental moderna Áurea Dental en San Pedro"
                   className="w-full h-full object-cover"
                 />
               </div>
-              {/* Floating card */}
-              <div className="absolute -bottom-6 -left-6 bg-[var(--bg-primary)] p-6 shadow-lg max-w-[240px] hidden lg:block">
+              
+              {/* Floating Card */}
+              <div className="absolute -bottom-6 -left-6 bg-white p-5 rounded-xl shadow-lg max-w-[220px] hidden lg:block border border-[var(--border-light)]">
                 <div className="flex items-center gap-1 mb-2">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} className="fill-[var(--accent-gold)] text-[var(--accent-gold)]" />
+                    <Star key={i} size={14} className="fill-[var(--color-accent)] text-[var(--color-accent)]" />
                   ))}
                 </div>
-                <p className="body-small text-[var(--text-primary)]">
-                  "El mejor equipo dental que he conocido"
+                <p className="text-sm text-[var(--text-secondary)] italic mb-2">
+                  "Excelente atención y resultados increíbles"
                 </p>
-                <p className="body-small mt-2">
-                  — Más de 500 pacientes satisfechos
+                <p className="text-xs text-[var(--text-muted)]">
+                  — {CLINIC_INFO.patientsServed} pacientes atendidos
                 </p>
               </div>
             </div>
@@ -111,46 +150,104 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Why Aurea Section */}
-      <section className="bg-[var(--bg-secondary)] py-20 lg:py-24">
+      {/* ========================================
+          QUICK CARDS - Servicios destacados
+          ======================================== */}
+      <section className="bg-[var(--bg-secondary)] py-6">
         <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="heading-1 mb-4">Por qué Áurea Dental</h2>
-            <p className="body-large">
-              Nos distinguimos por ofrecer una experiencia dental diferente, donde la excelencia médica se encuentra con la calidez humana.
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {quickCards.map((card, index) => (
+              <Link
+                key={index}
+                to={card.link}
+                className={`card flex items-start gap-4 p-5 group ${
+                  card.highlight ? 'border-[var(--color-accent)] bg-[var(--color-accent-bg)]' : ''
+                }`}
+              >
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                  card.highlight 
+                    ? 'bg-[var(--color-accent)] text-white' 
+                    : 'bg-[var(--bg-tertiary)] text-[var(--text-primary)]'
+                }`}>
+                  <card.icon size={20} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-1 group-hover:text-[var(--color-accent)] transition-colors">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                    {card.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================
+          POR QUÉ ÁUREA
+          ======================================== */}
+      <section className="section bg-white">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-h2 mb-4">¿Por qué elegirnos?</h2>
+            <p className="text-body-lg">
+              {CLINIC_INFO.yearsExperience} años de experiencia nos respaldan. Combinamos excelencia médica con tecnología avanzada y un trato genuinamente humano.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {whyUsFeatures.map((feature, index) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Users,
+                title: "Especialistas Certificados",
+                description: `Equipo con cédulas profesionales verificables y formación continua en las mejores instituciones.`
+              },
+              {
+                icon: Zap,
+                title: "Tecnología Digital",
+                description: "Radiografías digitales, escáner 3D y planificación computarizada para resultados precisos."
+              },
+              {
+                icon: Heart,
+                title: "Trato Humano",
+                description: "Te explicamos todo claramente, respondemos tus dudas y respetamos tu decisión."
+              },
+              {
+                icon: Clock,
+                title: "Respetamos tu Tiempo",
+                description: "Citas puntuales, agenda digital 24/7 y confirmaciones automáticas."
+              }
+            ].map((item, index) => (
               <div 
                 key={index} 
-                className="bg-[var(--bg-primary)] p-8 transition-transform hover:-translate-y-1"
+                className="card p-6 text-center"
               >
-                <feature.icon 
-                  size={32} 
-                  strokeWidth={1.5}
-                  className="text-[var(--text-primary)] mb-5" 
-                />
-                <h3 className="heading-3 mb-3">{feature.title}</h3>
-                <p className="body-regular">{feature.description}</p>
+                <div className="w-14 h-14 mx-auto mb-4 bg-[var(--color-accent-bg)] rounded-xl flex items-center justify-center">
+                  <item.icon size={24} className="text-[var(--color-accent)]" />
+                </div>
+                <h3 className="text-h4 mb-2">{item.title}</h3>
+                <p className="text-body-sm">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Services Preview Section */}
-      <section className="bg-[var(--bg-primary)] py-20 lg:py-24">
+      {/* ========================================
+          SERVICIOS PRINCIPALES
+          ======================================== */}
+      <section className="section bg-[var(--bg-secondary)]">
         <div className="container">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
-              <h2 className="heading-1 mb-4">Tratamientos Principales</h2>
-              <p className="body-large max-w-xl">
-                Ofrecemos soluciones integrales para tu salud bucal, desde prevención hasta estética avanzada.
+              <h2 className="text-h2 mb-3">Tratamientos</h2>
+              <p className="text-body-lg max-w-xl">
+                Soluciones integrales para tu salud bucal, desde prevención hasta estética avanzada.
               </p>
             </div>
-            <Link to="/servicios" className="btn-secondary flex items-center gap-2">
+            <Link to="/servicios" className="btn btn-secondary">
               Ver todos los servicios
               <ArrowRight size={16} />
             </Link>
@@ -161,154 +258,90 @@ const HomePage = () => {
               <Link
                 key={service.id}
                 to={`/servicios#${service.id}`}
-                className="group bg-[var(--bg-secondary)] p-8 transition-all hover:shadow-md"
+                className="card card-elevated p-0 overflow-hidden group"
               >
-                <h3 className="heading-2 mb-3 group-hover:text-[var(--accent-gold)] transition-colors">
-                  {service.title}
-                </h3>
-                <p className="body-regular mb-4">{service.shortDescription}</p>
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
-                  Saber más
-                  <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                </span>
+                <div className="aspect-[16/9] overflow-hidden">
+                  <img 
+                    src={service.image} 
+                    alt={service.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-h4 mb-2 group-hover:text-[var(--color-accent)] transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-body-sm mb-4">{service.shortDescription}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-[var(--text-muted)]">
+                      {service.duration} · {service.sessions}
+                    </span>
+                    <span className="text-sm font-medium text-[var(--color-accent)] flex items-center gap-1 group-hover:gap-2 transition-all">
+                      Ver más <ChevronRight size={16} />
+                    </span>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Technology Section */}
-      <section className="bg-[var(--bg-secondary)] py-20 lg:py-24">
+      {/* ========================================
+          CÓMO FUNCIONA TU PRIMERA VISITA
+          ======================================== */}
+      <section className="section bg-white">
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div>
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={IMAGES.clinic1}
-                  alt="Equipo tecnológico moderno"
-                  className="w-full h-full object-cover"
-                />
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-h2 mb-4">Cómo funciona tu primera visita</h2>
+            <p className="text-body-lg">
+              Un proceso simple y sin presión. Tú decides cuándo avanzar.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {FIRST_VISIT_STEPS.map((step, index) => (
+              <div key={step.step} className="relative">
+                {/* Connector line */}
+                {index < FIRST_VISIT_STEPS.length - 1 && (
+                  <div className="hidden lg:block absolute top-8 left-[calc(50%+32px)] w-[calc(100%-64px)] h-0.5 bg-[var(--border-light)]" />
+                )}
+                
+                <div className="text-center">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-[var(--color-primary)] text-white rounded-full flex items-center justify-center text-2xl font-bold relative z-10">
+                    {step.step}
+                  </div>
+                  <h3 className="text-h4 mb-2">{step.title}</h3>
+                  <p className="text-body-sm">{step.description}</p>
+                </div>
               </div>
-            </div>
-            <div>
-              <h2 className="heading-1 mb-6">Tecnología y Comodidad</h2>
-              <p className="body-large mb-6">
-                Invertimos en los mejores equipos para ofrecerte diagnósticos precisos y tratamientos más rápidos y cómodos.
-              </p>
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-[var(--accent-gold-light)] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Zap size={14} className="text-[var(--text-primary)]" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-[var(--text-primary)]">Radiografías digitales</p>
-                    <p className="body-small">Menor radiación, resultados inmediatos y mayor precisión diagnóstica.</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-[var(--accent-gold-light)] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Zap size={14} className="text-[var(--text-primary)]" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-[var(--text-primary)]">Escáner intraoral 3D</p>
-                    <p className="body-small">Moldes digitales sin incomodidades, perfectos para ortodoncia y prótesis.</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-[var(--accent-gold-light)] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Zap size={14} className="text-[var(--text-primary)]" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-[var(--text-primary)]">Procedimientos mínimamente invasivos</p>
-                    <p className="body-small">Menos molestias, recuperación más rápida y resultados superiores.</p>
-                  </div>
-                </li>
-              </ul>
-              <p className="body-regular italic border-l-2 border-[var(--accent-gold)] pl-4">
-                "Entendemos que muchas personas sienten ansiedad al visitar al dentista. Nuestra tecnología y ambiente están diseñados para que tu experiencia sea lo más tranquila posible."
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Digital Scheduling Section */}
-      <section className="bg-[var(--bg-primary)] py-20 lg:py-24">
+      {/* ========================================
+          TESTIMONIOS
+          ======================================== */}
+      <section className="section bg-[var(--bg-secondary)]">
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="order-2 lg:order-1">
-              <h2 className="heading-1 mb-6">Agenda Digital Inteligente</h2>
-              <p className="body-large mb-6">
-                Tu tiempo es valioso. Por eso hacemos que agendar sea tan fácil como enviar un mensaje.
-              </p>
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-start gap-3">
-                  <Calendar size={20} className="text-[var(--accent-gold)] flex-shrink-0 mt-1" />
-                  <div>
-                    <p className="font-medium text-[var(--text-primary)]">Disponible 24/7</p>
-                    <p className="body-small">Agenda tu cita desde cualquier dispositivo, a cualquier hora.</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <MessageCircle size={20} className="text-[var(--accent-gold)] flex-shrink-0 mt-1" />
-                  <div>
-                    <p className="font-medium text-[var(--text-primary)]">Confirmación por WhatsApp</p>
-                    <p className="body-small">Recibe confirmación inmediata y recordatorios antes de tu cita.</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Clock size={20} className="text-[var(--accent-gold)] flex-shrink-0 mt-1" />
-                  <div>
-                    <p className="font-medium text-[var(--text-primary)]">Sin esperas innecesarias</p>
-                    <p className="body-small">Optimizamos nuestra agenda para que seas atendido a tiempo.</p>
-                  </div>
-                </li>
-              </ul>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <a
-                  href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=Hola,%20me%20gustaría%20agendar%20una%20cita`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-whatsapp"
-                >
-                  <MessageCircle size={18} />
-                  WhatsApp
-                </a>
-                <a
-                  href={CLINIC_INFO.calendlyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  Agendar en Línea
-                </a>
-              </div>
-            </div>
-            <div className="order-1 lg:order-2">
-              <div className="aspect-square overflow-hidden">
-                <img
-                  src={IMAGES.consultation}
-                  alt="Consulta dental profesional"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Preview */}
-      <section className="bg-[var(--bg-secondary)] py-20 lg:py-24">
-        <div className="container">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
-              <h2 className="heading-1 mb-4">Lo que dicen nuestros pacientes</h2>
-              <p className="body-large max-w-xl">
-                La confianza de nuestros pacientes es nuestro mayor logro.
-              </p>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={20} className="fill-[var(--color-accent)] text-[var(--color-accent)]" />
+                  ))}
+                </div>
+                <span className="text-lg font-semibold">{CLINIC_INFO.googleRating}/5 en Google</span>
+                <span className="text-sm text-[var(--text-muted)]">
+                  ({CLINIC_INFO.totalReviews} reseñas)
+                </span>
+              </div>
+              <h2 className="text-h2 mb-3">Lo que dicen nuestros pacientes</h2>
             </div>
-            <Link to="/testimonios" className="btn-secondary flex items-center gap-2">
-              Ver todos los testimonios
+            <Link to="/testimonios" className="btn btn-secondary">
+              Ver todos
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -317,134 +350,146 @@ const HomePage = () => {
             {featuredTestimonials.map((testimonial) => (
               <div
                 key={testimonial.id}
-                className="bg-[var(--bg-primary)] p-8"
+                className="card p-6"
               >
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} size={14} className="fill-[var(--accent-gold)] text-[var(--accent-gold)]" />
+                    <Star key={i} size={14} className="fill-[var(--color-accent)] text-[var(--color-accent)]" />
                   ))}
                 </div>
-                <p className="body-regular mb-6 italic">"{testimonial.quote}"</p>
-                <div>
-                  <p className="font-medium text-[var(--text-primary)]">{testimonial.name}</p>
-                  <p className="body-small">{testimonial.treatment}</p>
+                <p className="text-body mb-6 italic">"{testimonial.quote}"</p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-semibold text-[var(--text-primary)]">{testimonial.name}</p>
+                    <p className="text-xs text-[var(--text-muted)]">{testimonial.treatment}</p>
+                  </div>
+                  <span className="text-xs text-[var(--text-muted)]">{testimonial.date}</span>
                 </div>
-                {testimonial.placeholder && (
-                  <p className="body-small mt-4 text-[var(--text-light)]">[Testimonio placeholder]</p>
-                )}
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Location & Contact Section */}
-      <section className="bg-[var(--bg-primary)] py-20 lg:py-24">
+      {/* ========================================
+          UBICACIÓN
+          ======================================== */}
+      <section id="ubicacion" className="section bg-white">
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="heading-1 mb-6">Ubicación y Contacto</h2>
-              <p className="body-large mb-8">
-                Estamos ubicados en una zona de fácil acceso en Monterrey. Visítanos o contáctanos para cualquier duda.
+              <h2 className="text-h2 mb-6">Ubicación</h2>
+              <p className="text-body-lg mb-8">
+                Estamos en una zona de fácil acceso en {CLINIC_INFO.city}, con estacionamiento disponible.
               </p>
               
               <div className="space-y-6 mb-8">
-                <div className="flex items-start gap-4">
-                  <MapPin size={24} className="text-[var(--accent-gold)] flex-shrink-0" />
-                  <div>
-                    <p className="font-medium text-[var(--text-primary)] mb-1">Dirección</p>
-                    <p className="body-regular">{CLINIC_INFO.address}</p>
+                <a 
+                  href={CLINIC_INFO.mapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-4 group"
+                >
+                  <div className="w-12 h-12 bg-[var(--color-accent-bg)] rounded-lg flex items-center justify-center flex-shrink-0">
+                    <MapPin size={22} className="text-[var(--color-accent)]" />
                   </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <Phone size={24} className="text-[var(--accent-gold)] flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-[var(--text-primary)] mb-1">Teléfono</p>
-                    <a href={`tel:${CLINIC_INFO.phone}`} className="body-regular hover:text-[var(--text-primary)]">
+                    <p className="font-semibold text-[var(--text-primary)] group-hover:text-[var(--color-accent)] transition-colors">
+                      {CLINIC_INFO.address}
+                    </p>
+                    <p className="text-sm text-[var(--color-accent)]">Ver en Google Maps →</p>
+                  </div>
+                </a>
+
+                <a href={`tel:${CLINIC_INFO.phone}`} className="flex items-start gap-4 group">
+                  <div className="w-12 h-12 bg-[var(--color-accent-bg)] rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Phone size={22} className="text-[var(--color-accent)]" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-[var(--text-primary)] group-hover:text-[var(--color-accent)] transition-colors">
                       {CLINIC_INFO.phone}
-                    </a>
+                    </p>
+                    <p className="text-sm text-[var(--text-muted)]">Llamar ahora</p>
                   </div>
-                </div>
+                </a>
+
                 <div className="flex items-start gap-4">
-                  <Clock size={24} className="text-[var(--accent-gold)] flex-shrink-0" />
+                  <div className="w-12 h-12 bg-[var(--color-accent-bg)] rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Clock size={22} className="text-[var(--color-accent)]" />
+                  </div>
                   <div>
-                    <p className="font-medium text-[var(--text-primary)] mb-1">Horarios</p>
-                    <p className="body-regular">{CLINIC_INFO.hours.weekdays}</p>
-                    <p className="body-regular">{CLINIC_INFO.hours.saturday}</p>
+                    <p className="font-semibold text-[var(--text-primary)]">Horarios</p>
+                    <p className="text-sm text-[var(--text-muted)]">{CLINIC_INFO.hours.weekdays}</p>
+                    <p className="text-sm text-[var(--text-muted)]">{CLINIC_INFO.hours.saturday}</p>
                   </div>
                 </div>
               </div>
-
-              <a
-                href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=Hola,%20tengo%20una%20pregunta%20sobre%20sus%20servicios`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-whatsapp inline-flex"
-              >
-                <MessageCircle size={18} />
-                Escríbenos por WhatsApp
-              </a>
             </div>
 
-            <div>
-              <div className="aspect-[4/3] bg-[var(--bg-subtle)]">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3596.0!2d-100.31!3d25.67!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDQwJzE5LjQiTiAxMDDCsDE4JzM2LjAiVw!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen=""
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Ubicación de Áurea Dental"
-                ></iframe>
-              </div>
-              <p className="body-small mt-3 text-center">
-                {CLINIC_INFO.address}
-              </p>
+            <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg">
+              <iframe
+                src={CLINIC_INFO.mapUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Ubicación de Áurea Dental"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Final CTA / Appointment Form */}
-      <section id="agendar" className="bg-[var(--bg-secondary)] py-20 lg:py-24">
+      {/* ========================================
+          FORMULARIO DE CITA
+          ======================================== */}
+      <section id="agendar" className="section bg-[var(--bg-dark)] text-white">
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             <div>
-              <h2 className="heading-1 mb-6">Agenda tu Cita Hoy</h2>
-              <p className="body-large mb-6">
-                Da el primer paso hacia una sonrisa más saludable. Completa el formulario y nos pondremos en contacto contigo para confirmar tu cita.
+              <h2 className="text-h2 text-white mb-6">Agenda tu valoración</h2>
+              <p className="text-gray-300 text-lg mb-8">
+                El primer paso hacia tu mejor sonrisa. Completa el formulario y te contactaremos para confirmar tu cita.
               </p>
-              <p className="body-regular mb-8">
-                También puedes agendar directamente por WhatsApp si prefieres una respuesta inmediata durante nuestro horario de atención.
-              </p>
-              <a
-                href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=Hola,%20me%20gustaría%20agendar%20una%20cita%20en%20Áurea%20Dental`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-whatsapp inline-flex"
-              >
-                <MessageCircle size={18} />
-                Agendar por WhatsApp
-              </a>
+              
+              <div className="space-y-4 mb-8">
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 size={20} className="text-[var(--color-accent)]" />
+                  <span className="text-gray-300">Evaluación + diagnóstico + plan personalizado</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 size={20} className="text-[var(--color-accent)]" />
+                  <span className="text-gray-300">Costos claros antes de iniciar</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 size={20} className="text-[var(--color-accent)]" />
+                  <span className="text-gray-300">Sin compromiso ni presión</span>
+                </div>
+              </div>
 
-              <div className="mt-8 pt-8 border-t border-[var(--border-light)]">
-                <p className="body-small mb-4">O agenda usando un enlace externo:</p>
+              <div className="p-6 bg-white/10 rounded-xl">
+                <p className="text-sm text-gray-300 mb-4">
+                  ¿Prefieres respuesta inmediata?
+                </p>
                 <a
-                  href={CLINIC_INFO.calendlyUrl}
+                  href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary inline-flex items-center gap-2"
+                  className="btn btn-whatsapp w-full"
                 >
-                  Abrir agenda externa
-                  <ArrowRight size={14} />
+                  <MessageCircle size={20} />
+                  Agendar por WhatsApp
                 </a>
+                <p className="text-xs text-gray-400 mt-3 text-center">
+                  Respuesta en menos de 2 horas (horario laboral)
+                </p>
               </div>
             </div>
 
-            <div className="bg-[var(--bg-primary)] p-8 lg:p-10">
-              <h3 className="heading-2 mb-6">Solicita tu Cita</h3>
+            <div className="bg-white text-[var(--text-primary)] rounded-2xl p-8 shadow-xl">
+              <h3 className="text-h4 mb-6">Solicita tu cita</h3>
               <AppointmentForm />
             </div>
           </div>
