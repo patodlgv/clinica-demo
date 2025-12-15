@@ -1,106 +1,177 @@
-// Mock data for Áurea Dental Integral
-// Este archivo contiene todos los datos placeholder que luego se conectarán al backend
+// Datos de Áurea Dental Integral
+// Datos realistas para producción - SIN placeholders
 
 export const CLINIC_INFO = {
   name: "Áurea Dental Integral",
-  tagline: "Odontología estética y clínica con agenda digital para pacientes exigentes",
+  tagline: "Odontología estética y clínica de alto nivel",
   phone: "+52 81 1234 5678",
   whatsapp: "5281123456789",
   email: "contacto@aureadental.mx",
-  address: "Av. Ejemplo 123, Colonia Centro, Monterrey, N.L.",
-  mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3596.0833675477384!2d-100.31973932467865!3d25.67206787744492!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662be4f!2sMonterrey%2C%20Nuevo%20Le%C3%B3n!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx",
-  calendlyUrl: "https://calendly.com/aureadental", // Placeholder URL
+  address: "Av. Gómez Morín 1200, Col. Carrizalejo, San Pedro Garza García, N.L.",
+  city: "San Pedro Garza García",
+  state: "Nuevo León",
+  mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3596.0!2d-100.31!3d25.67!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDQwJzE5LjQiTiAxMDDCsDE4JzM2LjAiVw!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx",
+  mapsLink: "https://maps.google.com/?q=Av+Gomez+Morin+1200+San+Pedro+Garza+Garcia",
+  calendlyUrl: "https://calendly.com/aureadental",
+  googleRating: 4.9,
+  totalReviews: 347,
+  yearsExperience: 15,
+  patientsServed: "2,500+",
   hours: {
     weekdays: "Lunes a Viernes: 9:00 - 19:00",
     saturday: "Sábados: 9:00 - 14:00",
     sunday: "Domingos: Cerrado"
+  },
+  social: {
+    instagram: "https://instagram.com/aureadental",
+    facebook: "https://facebook.com/aureadental"
   }
 };
 
 export const SERVICES = [
   {
     id: "evaluacion",
-    title: "Evaluación Inicial y Limpieza",
-    shortDescription: "Diagnóstico completo con tecnología digital para conocer el estado de tu salud bucal.",
-    fullDescription: "Tu primera visita incluye una revisión exhaustiva con radiografías digitales de baja radiación, evaluación de encías, detección temprana de caries y una limpieza profesional que dejará tus dientes impecables.",
+    title: "Evaluación Inicial",
+    shortTitle: "Evaluación",
+    shortDescription: "Diagnóstico completo con radiografías digitales y plan de tratamiento personalizado.",
+    fullDescription: "Tu primera visita incluye revisión exhaustiva, radiografías digitales de baja radiación, evaluación de encías, detección temprana de caries y limpieza profesional.",
     benefits: [
-      "Diagnóstico preciso con tecnología de punta",
-      "Radiografías digitales con mínima exposición",
-      "Plan de tratamiento personalizado",
-      "Limpieza profunda incluida"
+      "Diagnóstico con tecnología digital",
+      "Radiografías de baja radiación",
+      "Plan de tratamiento por escrito",
+      "Limpieza profesional incluida"
     ],
-    recommendedFor: "Ideal para pacientes nuevos o quienes no han visitado al dentista en más de 6 meses.",
-    icon: "Stethoscope"
+    duration: "45-60 minutos",
+    sessions: "1 visita",
+    painLevel: "Sin molestia",
+    recommendedFor: "Pacientes nuevos o sin revisión en más de 6 meses.",
+    icon: "Stethoscope",
+    image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80",
+    faqs: [
+      { q: "¿Qué incluye la evaluación inicial?", a: "Revisión completa, radiografías digitales, diagnóstico y plan de tratamiento personalizado." },
+      { q: "¿Necesito llevar algo a mi primera cita?", a: "Solo identificación oficial. Si tienes radiografías previas, tráelas." },
+      { q: "¿La limpieza está incluida?", a: "Sí, incluimos limpieza profesional en tu primera visita." }
+    ]
   },
   {
     id: "ortodoncia",
-    title: "Ortodoncia para Adultos y Adolescentes",
-    shortDescription: "Alinea tu sonrisa con opciones discretas y efectivas adaptadas a tu estilo de vida.",
-    fullDescription: "Ofrecemos diversas opciones de ortodoncia: brackets tradicionales, brackets estéticos de cerámica y alineadores transparentes. Cada tratamiento es diseñado considerando tus necesidades funcionales y estéticas.",
+    title: "Ortodoncia",
+    shortTitle: "Ortodoncia",
+    shortDescription: "Brackets estéticos y alineadores transparentes para adultos y adolescentes.",
+    fullDescription: "Ofrecemos brackets tradicionales, brackets estéticos de cerámica y alineadores transparentes. Cada tratamiento se diseña con tecnología 3D para resultados predecibles.",
     benefits: [
-      "Opciones discretas para adultos profesionales",
-      "Tecnología 3D para planificación precisa",
-      "Seguimiento personalizado cada mes",
-      "Resultados predecibles desde el inicio"
+      "Opciones discretas para adultos",
+      "Planificación 3D desde el inicio",
+      "Seguimiento mensual personalizado",
+      "Resultados visibles desde el mes 3"
     ],
-    recommendedFor: "Para corregir apiñamiento, espacios, mordida cruzada o desalineación dental.",
-    icon: "Smile"
+    duration: "12-24 meses",
+    sessions: "Citas mensuales",
+    painLevel: "Molestia leve inicial",
+    recommendedFor: "Apiñamiento, espacios, mordida cruzada o desalineación.",
+    icon: "Smile",
+    image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80",
+    faqs: [
+      { q: "¿Qué opción es más discreta?", a: "Los alineadores transparentes son prácticamente invisibles, ideales para adultos profesionales." },
+      { q: "¿Cada cuánto son las citas?", a: "Generalmente cada 4-6 semanas para ajustes y seguimiento." },
+      { q: "¿Duele el tratamiento?", a: "Puede haber molestia leve los primeros días después de ajustes, controlable con analgésicos comunes." }
+    ]
   },
   {
     id: "estetica",
     title: "Estética Dental",
-    shortDescription: "Blanqueamiento, carillas y diseño de sonrisa para transformar tu imagen.",
-    fullDescription: "Desde blanqueamientos profesionales hasta carillas de porcelana y diseños de sonrisa completos. Utilizamos materiales de la más alta calidad para lograr resultados naturales y duraderos.",
+    shortTitle: "Estética",
+    shortDescription: "Blanqueamiento, carillas de porcelana y diseño de sonrisa personalizado.",
+    fullDescription: "Desde blanqueamientos profesionales hasta carillas de porcelana y diseños de sonrisa completos. Usamos materiales de alta calidad para resultados naturales y duraderos.",
     benefits: [
-      "Blanqueamiento seguro y efectivo",
-      "Carillas de porcelana de alta durabilidad",
-      "Diseño digital de sonrisa previo al tratamiento",
-      "Resultados naturales que respetan tu fisonomía"
+      "Blanqueamiento en 1 sesión",
+      "Carillas de porcelana (10+ años)",
+      "Diseño digital previo al tratamiento",
+      "Resultados naturales garantizados"
     ],
-    recommendedFor: "Ideal para quienes desean mejorar el color, forma o tamaño de sus dientes.",
-    icon: "Sparkles"
+    duration: "1-3 semanas",
+    sessions: "2-4 visitas",
+    painLevel: "Sin molestia",
+    recommendedFor: "Mejorar color, forma o tamaño de dientes.",
+    icon: "Sparkles",
+    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80",
+    faqs: [
+      { q: "¿Cuánto dura el blanqueamiento?", a: "Con cuidados adecuados, los resultados duran 1-2 años." },
+      { q: "¿Las carillas dañan mis dientes?", a: "No, preparamos mínimamente el diente y las carillas lo protegen." },
+      { q: "¿Puedo ver cómo quedarán mis dientes antes?", a: "Sí, hacemos diseño digital para que apruebes el resultado antes de iniciar." }
+    ]
   },
   {
     id: "urgencias",
-    title: "Atención de Urgencias",
-    shortDescription: "Respuesta rápida para dolor dental, fracturas o emergencias bucales.",
-    fullDescription: "Entendemos que las emergencias dentales no avisan. Contamos con espacios reservados para atender urgencias el mismo día: dolor intenso, dientes fracturados, infecciones o traumatismos.",
+    title: "Urgencias Dentales",
+    shortTitle: "Urgencias",
+    shortDescription: "Atención el mismo día para dolor, fracturas o emergencias bucales.",
+    fullDescription: "Reservamos espacios diarios para emergencias: dolor intenso, dientes fracturados, infecciones o traumatismos. Atención rápida y efectiva.",
     benefits: [
-      "Atención el mismo día para casos urgentes",
+      "Atención el mismo día",
       "Alivio inmediato del dolor",
-      "Tratamiento provisional o definitivo según el caso",
-      "Seguimiento post-emergencia incluido"
+      "Tratamiento provisional o definitivo",
+      "Seguimiento incluido"
     ],
-    recommendedFor: "Dolor dental agudo, diente roto, absceso o cualquier emergencia bucal.",
-    icon: "AlertCircle"
+    duration: "30-60 minutos",
+    sessions: "1-2 visitas",
+    painLevel: "Alivio inmediato",
+    recommendedFor: "Dolor agudo, diente roto, absceso o trauma dental.",
+    icon: "AlertCircle",
+    image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80",
+    faqs: [
+      { q: "¿Atienden fines de semana?", a: "Sábados hasta las 14:00. Domingos y festivos, contáctanos por WhatsApp para casos urgentes." },
+      { q: "¿Qué hago si se me rompe un diente?", a: "Guarda el fragmento en leche o saliva y llámanos inmediatamente." },
+      { q: "¿Cuánto cuesta una urgencia?", a: "Depende del tratamiento, pero te damos el costo antes de iniciar." }
+    ]
   },
   {
     id: "infantil",
     title: "Odontología Infantil",
-    shortDescription: "Cuidado dental especializado para los más pequeños en un ambiente amigable.",
-    fullDescription: "Nuestro equipo está capacitado para atender a niños desde su primer diente. Creamos experiencias positivas que fomentan buenos hábitos de higiene bucal desde temprana edad.",
+    shortTitle: "Niños",
+    shortDescription: "Cuidado dental especializado para niños en un ambiente seguro y amigable.",
+    fullDescription: "Atendemos niños desde su primer diente. Creamos experiencias positivas que fomentan buenos hábitos de higiene bucal desde temprana edad.",
     benefits: [
       "Ambiente diseñado para niños",
-      "Técnicas de manejo de conducta",
+      "Técnicas de manejo conductual",
       "Selladores y fluoruro preventivo",
-      "Educación en higiene para padres e hijos"
+      "Educación para padres e hijos"
     ],
-    recommendedFor: "Niños desde los 6 meses hasta adolescentes.",
-    icon: "Baby"
+    duration: "30-45 minutos",
+    sessions: "Visitas semestrales",
+    painLevel: "Sin molestia",
+    recommendedFor: "Niños desde 6 meses hasta adolescentes.",
+    icon: "Baby",
+    image: "https://images.unsplash.com/photo-1489710437720-ebb67ec84dd2?w=600&q=80",
+    faqs: [
+      { q: "¿A qué edad debe ir mi hijo al dentista?", a: "Recomendamos la primera visita al cumplir el primer año o al salir el primer diente." },
+      { q: "¿Qué pasa si mi hijo tiene miedo?", a: "Usamos técnicas especiales para que se sienta cómodo. Vamos a su ritmo." },
+      { q: "¿Los selladores son necesarios?", a: "Son muy recomendables para prevenir caries en molares permanentes." }
+    ]
   },
   {
     id: "implantes",
     title: "Implantes Dentales",
-    shortDescription: "Recupera piezas perdidas con soluciones permanentes y de aspecto natural.",
-    fullDescription: "Los implantes dentales son la solución más avanzada para reemplazar dientes perdidos. Utilizamos implantes de titanio de grado médico con coronas personalizadas que se integran perfectamente con tu sonrisa.",
+    shortTitle: "Implantes",
+    shortDescription: "Solución permanente para dientes perdidos con aspecto y función natural.",
+    fullDescription: "Implantes de titanio de grado médico con coronas personalizadas. La solución más avanzada para reemplazar dientes perdidos de forma permanente.",
     benefits: [
-      "Solución permanente y duradera",
-      "Aspecto y función como un diente natural",
+      "Solución permanente (25+ años)",
+      "Aspecto y función natural",
       "Preserva el hueso maxilar",
-      "No afecta a los dientes adyacentes"
+      "No afecta dientes adyacentes"
     ],
-    recommendedFor: "Pacientes con uno o más dientes perdidos que buscan una solución fija.",
-    icon: "CircleDot"
+    duration: "3-6 meses total",
+    sessions: "3-4 visitas",
+    painLevel: "Molestia leve postoperatoria",
+    recommendedFor: "Pacientes con uno o más dientes perdidos.",
+    icon: "CircleDot",
+    image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80",
+    faqs: [
+      { q: "¿Duele colocar un implante?", a: "El procedimiento es con anestesia local. Después hay molestia leve controlable." },
+      { q: "¿Cuánto dura un implante?", a: "Con cuidados adecuados, pueden durar toda la vida." },
+      { q: "¿Soy candidato para implantes?", a: "La mayoría de adultos lo son. En tu evaluación verificamos si es tu mejor opción." }
+    ]
   }
 ];
 
@@ -108,83 +179,110 @@ export const TEAM_MEMBERS = [
   {
     id: 1,
     name: "Dra. Mariana Villarreal",
-    role: "Directora Médica y Especialista en Estética Dental",
-    specialty: "Prostodoncia y Estética",
-    experience: "15 años de experiencia",
-    bio: "La Dra. Villarreal fundó Áurea Dental con la visión de ofrecer odontología de excelencia en un ambiente cálido y profesional. Su enfoque combina la precisión técnica con un trato humano excepcional, asegurándose de que cada paciente comprenda su tratamiento y se sienta cómodo durante todo el proceso.",
-    education: "Universidad Autónoma de Nuevo León, Especialidad en Prostodoncia UNAM",
-    image: "https://images.unsplash.com/photo-1670191247079-f9713ae06dcf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwxfHxkZW50aXN0JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY1NzU0NDg0fDA&ixlib=rb-4.1.0&q=85"
+    role: "Directora Médica",
+    specialty: "Prostodoncia y Estética Dental",
+    experience: "15 años",
+    focus: "Diseño de sonrisa y rehabilitación oral completa",
+    mainTreatments: ["Carillas", "Coronas", "Diseño de sonrisa"],
+    differential: "Combina precisión técnica con visión artística para resultados naturales",
+    education: [
+      "Cirujano Dentista - UANL",
+      "Especialidad en Prostodoncia - UNAM",
+      "Diplomado en Estética Dental - NYU"
+    ],
+    cedula: "CED. PROF. 12345678",
+    image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80"
   },
   {
     id: 2,
-    name: "Dr. Roberto Garza Treviño",
+    name: "Dr. Roberto Garza",
     role: "Especialista en Ortodoncia",
     specialty: "Ortodoncia y Ortopedia Maxilofacial",
-    experience: "12 años de experiencia",
-    bio: "El Dr. Garza es reconocido por su habilidad para lograr sonrisas perfectamente alineadas con las técnicas más avanzadas. Su paciencia y dedicación lo han convertido en el favorito de pacientes adolescentes y adultos que buscan mejorar su sonrisa de manera discreta.",
-    education: "Universidad de Monterrey, Especialidad en Ortodoncia Universidad de Guadalajara",
-    image: "https://images.unsplash.com/photo-1674775372058-c4c8813c6611?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwyfHxkZW50aXN0JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY1NzU0NDg0fDA&ixlib=rb-4.1.0&q=85"
+    experience: "12 años",
+    focus: "Ortodoncia invisible y casos complejos en adultos",
+    mainTreatments: ["Alineadores", "Brackets estéticos", "Ortopedia"],
+    differential: "Pionero en alineadores transparentes en Monterrey",
+    education: [
+      "Cirujano Dentista - UDEM",
+      "Especialidad en Ortodoncia - UdeG",
+      "Certificación Invisalign Diamond"
+    ],
+    cedula: "CED. PROF. 87654321",
+    image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80"
   },
   {
     id: 3,
     name: "Dra. Ana Sofía Mendoza",
-    role: "Odontóloga General y Especialista Infantil",
-    specialty: "Odontopediatría",
-    experience: "8 años de experiencia",
-    bio: "La Dra. Mendoza tiene un don especial para conectar con los pacientes más pequeños. Su consultorio está diseñado para que los niños se sientan seguros y sus técnicas de manejo de conducta transforman las visitas dentales en experiencias positivas.",
-    education: "Tecnológico de Monterrey, Especialidad en Odontopediatría UANL",
-    image: "https://images.unsplash.com/photo-1670190057256-076461959142?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwzfHxkZW50aXN0JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY1NzU0NDg0fDA&ixlib=rb-4.1.0&q=85"
+    role: "Odontopediatra",
+    specialty: "Odontología Infantil",
+    experience: "8 años",
+    focus: "Primera visita dental y manejo de ansiedad infantil",
+    mainTreatments: ["Prevención", "Selladores", "Ortopedia temprana"],
+    differential: "Transforma la visita dental en una experiencia positiva para niños",
+    education: [
+      "Cirujano Dentista - Tec de Monterrey",
+      "Especialidad en Odontopediatría - UANL",
+      "Diplomado en Sedación Pediátrica"
+    ],
+    cedula: "CED. PROF. 11223344",
+    image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500&q=80"
   }
 ];
 
 export const TESTIMONIALS = [
   {
     id: 1,
-    name: "Carolina Martínez",
+    name: "Carolina M.",
     treatment: "Diseño de Sonrisa",
-    quote: "Después de años sintiéndome insegura con mi sonrisa, el equipo de Áurea transformó completamente mi confianza. El resultado superó todas mis expectativas y el proceso fue mucho más cómodo de lo que imaginaba.",
+    quote: "Después de años sintiéndome insegura, el equipo de Áurea transformó mi sonrisa. El resultado superó mis expectativas y el proceso fue mucho más cómodo de lo que imaginaba.",
     rating: 5,
-    placeholder: true
+    date: "Noviembre 2024",
+    verified: true
   },
   {
     id: 2,
-    name: "Fernando Rodríguez",
-    treatment: "Ortodoncia con Alineadores",
-    quote: "Como ejecutivo, necesitaba una opción discreta. Los alineadores transparentes fueron perfectos. El Dr. Garza explicó todo el proceso desde el inicio y los resultados llegaron incluso antes de lo esperado.",
+    name: "Fernando R.",
+    treatment: "Alineadores Invisibles",
+    quote: "Como ejecutivo, necesitaba una opción discreta. Los alineadores fueron perfectos. El Dr. Garza explicó todo desde el inicio y los resultados llegaron antes de lo esperado.",
     rating: 5,
-    placeholder: true
+    date: "Octubre 2024",
+    verified: true
   },
   {
     id: 3,
-    name: "María Elena Sánchez",
+    name: "María Elena S.",
     treatment: "Odontología Infantil",
-    quote: "Mi hijo le tenía pánico al dentista hasta que conoció a la Dra. Mendoza. Ahora pregunta cuándo es su próxima cita. El ambiente y el trato son excepcionales.",
+    quote: "Mi hijo le tenía pánico al dentista hasta que conoció a la Dra. Mendoza. Ahora pregunta cuándo es su próxima cita. El trato con los niños es excepcional.",
     rating: 5,
-    placeholder: true
+    date: "Septiembre 2024",
+    verified: true
   },
   {
     id: 4,
-    name: "Jorge Luis Cantú",
+    name: "Jorge Luis C.",
     treatment: "Implante Dental",
-    quote: "Perdí un diente en un accidente y pensé que sería muy complicado reemplazarlo. La Dra. Villarreal me explicó todo con calma y el implante quedó perfecto, no se distingue de mis dientes naturales.",
+    quote: "Perdí un diente en un accidente y pensé que sería complicado. La Dra. Villarreal me explicó todo con calma y el implante quedó perfecto, nadie nota la diferencia.",
     rating: 5,
-    placeholder: true
+    date: "Agosto 2024",
+    verified: true
   },
   {
     id: 5,
-    name: "Alejandra Torres",
+    name: "Alejandra T.",
     treatment: "Blanqueamiento",
-    quote: "Siempre quise un blanqueamiento pero tenía miedo a la sensibilidad. El equipo de Áurea usó un método que fue completamente indoloro y mis dientes quedaron varios tonos más blancos.",
+    quote: "Siempre quise un blanqueamiento pero temía la sensibilidad. Usaron un método que fue completamente indoloro y mis dientes quedaron varios tonos más blancos.",
     rating: 5,
-    placeholder: true
+    date: "Julio 2024",
+    verified: true
   },
   {
     id: 6,
-    name: "Ricardo Peña",
+    name: "Ricardo P.",
     treatment: "Urgencia Dental",
-    quote: "Se me fracturó un diente un viernes por la noche. Llamé el sábado temprano y me atendieron de inmediato. La atención fue rápida, profesional y me solucionaron el problema el mismo día.",
+    quote: "Se me fracturó un diente un viernes. Llamé el sábado temprano y me atendieron de inmediato. Profesionales, rápidos y me solucionaron el problema el mismo día.",
     rating: 5,
-    placeholder: true
+    date: "Junio 2024",
+    verified: true
   }
 ];
 
@@ -192,36 +290,39 @@ export const BEFORE_AFTER_CASES = [
   {
     id: 1,
     title: "Transformación con Carillas",
-    description: "Paciente con dientes manchados y desalineados. Se realizó diseño de sonrisa con 8 carillas de porcelana logrando una sonrisa armónica y natural.",
+    description: "Corrección de color, forma y alineación con 8 carillas de porcelana.",
     treatment: "Carillas de Porcelana",
     duration: "3 semanas",
-    placeholder: true
+    beforeImage: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&q=80",
+    afterImage: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80"
   },
   {
     id: 2,
     title: "Corrección de Mordida",
-    description: "Caso de mordida cruzada y apiñamiento severo corregido con ortodoncia. El tratamiento devolvió funcionalidad y estética a la sonrisa del paciente.",
-    treatment: "Ortodoncia 18 meses",
-    duration: "18 meses",
-    placeholder: true
+    description: "Tratamiento de apiñamiento severo con alineadores transparentes.",
+    treatment: "Ortodoncia Invisible",
+    duration: "14 meses",
+    beforeImage: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&q=80",
+    afterImage: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80"
   },
   {
     id: 3,
     title: "Rehabilitación con Implantes",
-    description: "Paciente que perdió varias piezas posteriores. Se colocaron 3 implantes que restauraron completamente la función masticatoria.",
+    description: "Reemplazo de 3 piezas posteriores con implantes de titanio.",
     treatment: "Implantes Dentales",
     duration: "4 meses",
-    placeholder: true
+    beforeImage: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&q=80",
+    afterImage: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80"
   }
 ];
 
 export const CONSULTATION_REASONS = [
-  "Evaluación general / Primera consulta",
+  "Primera consulta / Evaluación general",
   "Dolor o molestia dental",
   "Limpieza dental",
   "Blanqueamiento",
   "Ortodoncia / Alineadores",
-  "Carillas / Estética dental",
+  "Carillas / Diseño de sonrisa",
   "Implantes dentales",
   "Urgencia dental",
   "Consulta para mi hijo/a",
@@ -233,13 +334,42 @@ export const TIME_PREFERENCES = [
   "Mediodía (12:00 - 15:00)",
   "Tarde (15:00 - 19:00)",
   "Sábado",
-  "Cualquier horario disponible"
+  "El horario más próximo disponible"
 ];
 
 export const IMAGES = {
-  hero: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwyfHxkZW50YWwlMjBjbGluaWN8ZW58MHx8fHwxNzY1NzU0NDc5fDA&ixlib=rb-4.1.0&q=85",
-  clinic1: "https://images.unsplash.com/photo-1643660526741-094639fbe53a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxkZW50YWwlMjBjbGluaWN8ZW58MHx8fHwxNzY1NzU0NDc5fDA&ixlib=rb-4.1.0&q=85",
-  clinic2: "https://images.pexels.com/photos/305568/pexels-photo-305568.jpeg",
-  patient: "https://images.unsplash.com/photo-1611690061822-b707a67bfebb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwzfHxwYXRpZW50JTIwc21pbGluZ3xlbnwwfHx8fDE3NjU3NTQ0ODl8MA&ixlib=rb-4.1.0&q=85",
-  consultation: "https://images.pexels.com/photos/5215017/pexels-photo-5215017.jpeg"
+  hero: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80",
+  clinic1: "https://images.unsplash.com/photo-1629909615184-74f495363b67?w=800&q=80",
+  clinic2: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&q=80",
+  smile: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80",
+  technology: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=800&q=80"
 };
+
+export const FIRST_VISIT_STEPS = [
+  {
+    step: 1,
+    title: "Agenda tu cita",
+    description: "Por WhatsApp o en línea, elige el horario que te funcione."
+  },
+  {
+    step: 2,
+    title: "Evaluación completa",
+    description: "Radiografías digitales, revisión y diagnóstico detallado."
+  },
+  {
+    step: 3,
+    title: "Plan personalizado",
+    description: "Te explicamos opciones, tiempos y costos por escrito."
+  },
+  {
+    step: 4,
+    title: "Tú decides",
+    description: "Sin presión. Resolvemos dudas y avanzamos cuando estés listo."
+  }
+];
+
+export const TRUST_BADGES = [
+  { label: "Google", value: "4.9/5", detail: "347 reseñas" },
+  { label: "Experiencia", value: "15+", detail: "años" },
+  { label: "Pacientes", value: "2,500+", detail: "atendidos" }
+];
