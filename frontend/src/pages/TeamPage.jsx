@@ -6,59 +6,78 @@ import {
   MessageCircle,
   Calendar,
   Award,
-  Users
+  Users,
+  Shield,
+  Zap,
+  CheckCircle2
 } from 'lucide-react';
 import { TEAM_MEMBERS, CLINIC_INFO } from '../data/mock';
 
 const TeamPage = () => {
+  const whatsappBase = `https://wa.me/${CLINIC_INFO.whatsapp}?text=`;
+
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-[var(--bg-primary)] py-16 lg:py-20">
+      <section className="section bg-white">
         <div className="container">
           <div className="max-w-3xl">
-            <p className="body-small uppercase tracking-widest mb-4 text-[var(--accent-gold)]">
+            <p className="text-caption text-[var(--color-accent)] mb-4">
               Nuestro Equipo
             </p>
-            <h1 className="hero-medium mb-6">
-              Especialistas Comprometidos con tu Sonrisa
+            <h1 className="text-h1 mb-6">
+              Especialistas en Estética, Ortodoncia e Implantología
             </h1>
-            <p className="body-large">
-              Detrás de cada tratamiento hay un equipo de profesionales apasionados por la odontología. Nos capacitamos constantemente para ofrecerte lo mejor de la ciencia dental con el trato humano que mereces.
+            <p className="text-body-lg">
+              Un equipo de profesionales certificados, con formación continua y más de {CLINIC_INFO.yearsExperience} años de experiencia combinada transformando sonrisas en {CLINIC_INFO.city}.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Philosophy Section */}
-      <section className="bg-[var(--bg-secondary)] py-12">
+      {/* Values Section */}
+      <section className="section-sm bg-[var(--bg-secondary)]">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 bg-[var(--accent-gold-light)] flex items-center justify-center flex-shrink-0">
-                <Award size={20} className="text-[var(--text-primary)]" />
-              </div>
-              <div>
-                <h3 className="heading-3 mb-1">Excelencia Académica</h3>
-                <p className="body-small">Formación continua en las mejores instituciones del país.</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 bg-[var(--accent-gold-light)] flex items-center justify-center flex-shrink-0">
-                <Heart size={20} className="text-[var(--text-primary)]" />
-              </div>
-              <div>
-                <h3 className="heading-3 mb-1">Vocación de Servicio</h3>
-                <p className="body-small">Cada paciente es una persona, no solo un caso clínico.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="card p-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-[var(--color-accent-bg)] rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Award size={22} className="text-[var(--color-accent)]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--text-primary)] mb-1">Formación Continua</h3>
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    Diplomados, certificaciones y cursos anuales en las mejores instituciones de México y el extranjero.
+                  </p>
+                </div>
               </div>
             </div>
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 bg-[var(--accent-gold-light)] flex items-center justify-center flex-shrink-0">
-                <Users size={20} className="text-[var(--text-primary)]" />
+
+            <div className="card p-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-[var(--color-accent-bg)] rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Heart size={22} className="text-[var(--color-accent)]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--text-primary)] mb-1">Trato Humano</h3>
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    Cada paciente es una persona, no un número. Escuchamos, explicamos y respetamos tus decisiones.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="heading-3 mb-1">Trabajo en Equipo</h3>
-                <p className="body-small">Colaboramos entre especialidades para resultados integrales.</p>
+            </div>
+
+            <div className="card p-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-[var(--color-accent-bg)] rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Users size={22} className="text-[var(--color-accent)]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--text-primary)] mb-1">Trabajo Integrado</h3>
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    Colaboramos entre especialidades para ofrecerte soluciones integrales y resultados óptimos.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -66,21 +85,27 @@ const TeamPage = () => {
       </section>
 
       {/* Team Members */}
-      <section className="bg-[var(--bg-primary)] py-16 lg:py-20">
+      <section className="section bg-white">
         <div className="container">
-          <h2 className="heading-1 mb-12 text-center">Conoce a Nuestros Especialistas</h2>
+          <h2 className="text-h2 mb-10 text-center">Conoce a nuestros especialistas</h2>
           
           <div className="space-y-16">
             {TEAM_MEMBERS.map((member, index) => {
               const isEven = index % 2 === 0;
+              const whatsappMessage = encodeURIComponent(
+                `Hola, me gustaría agendar una cita con ${member.name}. Mi nombre es ___, mi disponibilidad es ___.`
+              );
               
               return (
                 <div
                   key={member.id}
-                  className={`grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center`}
+                  className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center ${
+                    isEven ? '' : 'lg:[direction:rtl]'
+                  }`}
                 >
-                  <div className={isEven ? '' : 'lg:order-2'}>
-                    <div className="aspect-[3/4] overflow-hidden">
+                  {/* Photo */}
+                  <div className={isEven ? '' : 'lg:[direction:ltr]'}>
+                    <div className="aspect-[3/4] max-w-md mx-auto rounded-2xl overflow-hidden shadow-lg">
                       <img
                         src={member.image}
                         alt={member.name}
@@ -89,32 +114,76 @@ const TeamPage = () => {
                     </div>
                   </div>
 
-                  <div className={isEven ? '' : 'lg:order-1'}>
+                  {/* Info */}
+                  <div className={isEven ? '' : 'lg:[direction:ltr]'}>
+                    {/* Header */}
                     <div className="mb-6">
-                      <h3 className="heading-1 mb-2">{member.name}</h3>
-                      <p className="text-[var(--accent-gold)] font-medium mb-1">{member.role}</p>
-                      <p className="body-small">{member.experience}</p>
+                      <p className="text-caption text-[var(--color-accent)] mb-2">{member.role}</p>
+                      <h3 className="text-h2 mb-1">{member.name}</h3>
+                      <p className="text-body text-[var(--text-muted)]">
+                        {member.specialty} · {member.experience} de experiencia
+                      </p>
+                      <p className="text-xs text-[var(--text-muted)] mt-1">{member.cedula}</p>
                     </div>
 
-                    <p className="body-large mb-6">
-                      {member.bio}
-                    </p>
-
-                    <div className="bg-[var(--bg-secondary)] p-5 mb-6">
+                    {/* Key Points */}
+                    <div className="space-y-3 mb-6">
                       <div className="flex items-start gap-3">
-                        <GraduationCap size={20} className="text-[var(--accent-gold)] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 size={18} className="text-[var(--color-accent)] flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="body-small uppercase tracking-wider text-[var(--text-light)] mb-1">
-                            Formación Académica
-                          </p>
-                          <p className="body-regular">{member.education}</p>
+                          <p className="text-sm font-medium text-[var(--text-primary)]">Enfoque</p>
+                          <p className="text-sm text-[var(--text-secondary)]">{member.focus}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2 size={18} className="text-[var(--color-accent)] flex-shrink-0 mt-0.5" />
+                        <div>
+                          <p className="text-sm font-medium text-[var(--text-primary)]">Tratamientos principales</p>
+                          <p className="text-sm text-[var(--text-secondary)]">{member.mainTreatments.join(' · ')}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2 size={18} className="text-[var(--color-accent)] flex-shrink-0 mt-0.5" />
+                        <div>
+                          <p className="text-sm font-medium text-[var(--text-primary)]">Lo que lo distingue</p>
+                          <p className="text-sm text-[var(--text-secondary)]">{member.differential}</p>
                         </div>
                       </div>
                     </div>
 
-                    <p className="body-small text-[var(--text-light)]">
-                      [Perfil placeholder para demo]
-                    </p>
+                    {/* Education */}
+                    <div className="bg-[var(--bg-secondary)] rounded-xl p-5 mb-6">
+                      <div className="flex items-center gap-2 mb-3">
+                        <GraduationCap size={18} className="text-[var(--color-accent)]" />
+                        <p className="text-sm font-semibold text-[var(--text-primary)]">Formación</p>
+                      </div>
+                      <ul className="space-y-1">
+                        {member.education.map((edu, i) => (
+                          <li key={i} className="text-sm text-[var(--text-secondary)]">
+                            • {edu}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* CTAs */}
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <a
+                        href={`${whatsappBase}${whatsappMessage}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary"
+                      >
+                        <MessageCircle size={18} />
+                        Agendar con {member.name.split(' ')[0]}
+                      </a>
+                      <a
+                        href={`tel:${CLINIC_INFO.phone}`}
+                        className="btn btn-secondary"
+                      >
+                        Llamar
+                      </a>
+                    </div>
                   </div>
                 </div>
               );
@@ -123,66 +192,110 @@ const TeamPage = () => {
         </div>
       </section>
 
-      {/* Our Approach Section */}
-      <section className="bg-[var(--bg-secondary)] py-16 lg:py-20">
+      {/* Technology & Protocols */}
+      <section className="section bg-[var(--bg-secondary)]">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-h2 mb-4">Tecnología y protocolos</h2>
+            <p className="text-body-lg">
+              Invertimos en equipos de última generación y seguimos protocolos estrictos para tu seguridad y comodidad.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Shield,
+                title: "Esterilización certificada",
+                description: "Autoclave y protocolos de bioseguridad que cumplen normas internacionales."
+              },
+              {
+                icon: Zap,
+                title: "Radiografías digitales",
+                description: "90% menos radiación que métodos tradicionales, resultados inmediatos."
+              },
+              {
+                icon: Award,
+                title: "Escáner intraoral 3D",
+                description: "Moldes digitales sin incomodidad para ortodoncia y prótesis."
+              },
+              {
+                icon: Heart,
+                title: "Planificación digital",
+                description: "Simulamos resultados antes de iniciar para que apruebes el diseño."
+              }
+            ].map((item, index) => (
+              <div key={index} className="card p-6 text-center">
+                <div className="w-12 h-12 mx-auto mb-4 bg-[var(--color-accent-bg)] rounded-xl flex items-center justify-center">
+                  <item.icon size={22} className="text-[var(--color-accent)]" />
+                </div>
+                <h3 className="font-semibold text-[var(--text-primary)] mb-2">{item.title}</h3>
+                <p className="text-sm text-[var(--text-muted)]">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Approach */}
+      <section className="section bg-white">
         <div className="container">
           <div className="max-w-3xl mx-auto">
-            <h2 className="heading-1 mb-8 text-center">Nuestro Enfoque Contigo</h2>
+            <h2 className="text-h2 mb-8 text-center">Nuestro compromiso contigo</h2>
             
-            <div className="space-y-8">
-              <div className="bg-[var(--bg-primary)] p-8">
-                <h3 className="heading-2 mb-4">Escuchamos Primero</h3>
-                <p className="body-regular">
-                  Antes de proponer cualquier tratamiento, queremos entender tus preocupaciones, expectativas y cualquier experiencia previa que haya sido difícil. Muchos pacientes llegan con ansiedad por visitas anteriores a otros consultorios, y nuestro primer objetivo es que te sientas escuchado y comprendido.
-                </p>
-              </div>
-
-              <div className="bg-[var(--bg-primary)] p-8">
-                <h3 className="heading-2 mb-4">Explicamos Todo con Claridad</h3>
-                <p className="body-regular">
-                  Creemos que un paciente informado es un paciente tranquilo. Te explicaremos cada paso del tratamiento en un lenguaje claro, sin tecnicismos innecesarios. Usarás nuestras pantallas y modelos para ver exactamente qué haremos y por qué.
-                </p>
-              </div>
-
-              <div className="bg-[var(--bg-primary)] p-8">
-                <h3 className="heading-2 mb-4">Resolvemos Tus Dudas</h3>
-                <p className="body-regular">
-                  No hay preguntas tontas cuando se trata de tu salud. Desde costos hasta tiempos de recuperación, desde alternativas de tratamiento hasta cuidados en casa — estamos aquí para darte toda la información que necesitas para tomar la mejor decisión.
-                </p>
-              </div>
-
-              <div className="bg-[var(--bg-primary)] p-8">
-                <h3 className="heading-2 mb-4">Te Acompañamos en el Proceso</h3>
-                <p className="body-regular">
-                  Tu tratamiento no termina cuando sales del consultorio. Te damos seguimiento, recordatorios de citas y estamos disponibles para cualquier duda que surja durante tu recuperación o tratamiento continuo.
-                </p>
-              </div>
+            <div className="space-y-6">
+              {[
+                {
+                  title: "Escuchamos primero",
+                  description: "Antes de proponer cualquier tratamiento, queremos entender tus preocupaciones, expectativas y experiencias previas. Tu comodidad es nuestra prioridad."
+                },
+                {
+                  title: "Explicamos con claridad",
+                  description: "Te mostramos con pantallas y modelos exactamente qué haremos y por qué. Sin tecnicismos innecesarios, en un lenguaje que entiendas."
+                },
+                {
+                  title: "Resolvemos tus dudas",
+                  description: "No hay preguntas tontas. Desde costos hasta tiempos de recuperación, estamos aquí para darte toda la información que necesitas."
+                },
+                {
+                  title: "Transparencia en costos",
+                  description: "Antes de iniciar cualquier tratamiento, recibes un presupuesto detallado por escrito. Sin sorpresas ni costos ocultos."
+                }
+              ].map((item, index) => (
+                <div key={index} className="card p-6">
+                  <h3 className="text-h4 mb-2">{item.title}</h3>
+                  <p className="text-body">{item.description}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="bg-[var(--bg-primary)] py-16 lg:py-20">
+      <section className="section bg-[var(--bg-dark)] text-white">
         <div className="container">
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="heading-1 mb-6">Conoce a Nuestro Equipo en Persona</h2>
-            <p className="body-large mb-8">
-              La mejor manera de conocernos es agendando una valoración inicial. Te daremos la bienvenida, conocerás nuestras instalaciones y podrás resolver cualquier duda directamente con nuestros especialistas.
+            <h2 className="text-h2 text-white mb-6">Conoce al equipo en persona</h2>
+            <p className="text-gray-300 text-lg mb-4">
+              La mejor manera de conocernos es agendando una valoración. Te daremos la bienvenida, conocerás nuestras instalaciones y resolverás cualquier duda.
+            </p>
+            <p className="text-gray-400 mb-8">
+              <strong className="text-white">Incluye:</strong> Evaluación completa + diagnóstico + plan por escrito · Sin compromiso
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=Hola,%20me%20gustaría%20agendar%20una%20valoración%20inicial`}
+                href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hola, me gustaría agendar una valoración para conocer la clínica.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp"
+                className="btn btn-whatsapp btn-lg"
               >
-                <MessageCircle size={18} />
+                <MessageCircle size={20} />
                 Agendar por WhatsApp
               </a>
-              <Link to="/#agendar" className="btn-primary">
-                <Calendar size={18} />
-                Agendar en Línea
+              <Link to="/#agendar" className="btn btn-lg bg-white text-[var(--text-primary)] hover:bg-gray-100">
+                <Calendar size={20} />
+                Ver disponibilidad
               </Link>
             </div>
           </div>
