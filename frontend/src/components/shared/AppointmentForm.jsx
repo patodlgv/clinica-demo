@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Send, Check, Loader2, Shield } from 'lucide-react';
-import { CONSULTATION_REASONS, TIME_PREFERENCES } from '../../data/mock';
+import { Check, Loader2, Send, Shield } from 'lucide-react';
 import { toast } from 'sonner';
+import { CONSULTATION_REASONS, TIME_PREFERENCES } from '../../data/mock';
 
 const AppointmentForm = ({ onSubmit }) => {
   const [formData, setFormData] = useState({
@@ -10,34 +10,32 @@ const AppointmentForm = ({ onSubmit }) => {
     email: '',
     reason: '',
     timePreference: '',
-    message: ''
+    message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setIsSubmitting(true);
 
     try {
-      // Simulate API call - will be replaced with real backend
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+
       if (onSubmit) {
         await onSubmit(formData);
       }
-      
+
       setIsSubmitted(true);
       toast.success('¡Solicitud enviada!', {
-        description: 'Te contactaremos pronto para confirmar.'
+        description: 'Te contactaremos pronto para confirmar.',
       });
-      
-      // Reset form after delay
+
       setTimeout(() => {
         setFormData({
           name: '',
@@ -45,13 +43,13 @@ const AppointmentForm = ({ onSubmit }) => {
           email: '',
           reason: '',
           timePreference: '',
-          message: ''
+          message: '',
         });
         setIsSubmitted(false);
       }, 4000);
     } catch (error) {
       toast.error('Error al enviar', {
-        description: 'Por favor intenta nuevamente.'
+        description: 'Por favor intenta nuevamente.',
       });
     } finally {
       setIsSubmitting(false);
@@ -66,18 +64,16 @@ const AppointmentForm = ({ onSubmit }) => {
         </div>
         <h3 className="text-h4 mb-2">¡Solicitud recibida!</h3>
         <p className="text-body-sm mb-4">
-          Gracias por contactarnos. Te llamaremos o enviaremos un WhatsApp en las próximas horas para confirmar tu cita.
+          Gracias por contactarnos. Te llamaremos o enviaremos un WhatsApp en las próximas horas para confirmar tu
+          cita.
         </p>
-        <p className="text-xs text-[var(--text-muted)]">
-          Si es urgente, llámanos directamente.
-        </p>
+        <p className="text-xs text-[var(--text-muted)]">Si es urgente, llámanos directamente.</p>
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      {/* Name */}
       <div>
         <label htmlFor="name" className="label">
           Nombre completo
@@ -91,10 +87,10 @@ const AppointmentForm = ({ onSubmit }) => {
           required
           className="input"
           placeholder="¿Cómo te llamas?"
+          autoComplete="name"
         />
       </div>
 
-      {/* Phone & Email row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label htmlFor="phone" className="label">
@@ -109,6 +105,7 @@ const AppointmentForm = ({ onSubmit }) => {
             required
             className="input"
             placeholder="81 1234 5678"
+            autoComplete="tel"
           />
         </div>
         <div>
@@ -124,11 +121,11 @@ const AppointmentForm = ({ onSubmit }) => {
             required
             className="input"
             placeholder="tu@email.com"
+            autoComplete="email"
           />
         </div>
       </div>
 
-      {/* Reason */}
       <div>
         <label htmlFor="reason" className="label">
           ¿Qué te gustaría atender?
@@ -150,7 +147,6 @@ const AppointmentForm = ({ onSubmit }) => {
         </select>
       </div>
 
-      {/* Time Preference */}
       <div>
         <label htmlFor="timePreference" className="label">
           Preferencia de horario
@@ -172,7 +168,6 @@ const AppointmentForm = ({ onSubmit }) => {
         </select>
       </div>
 
-      {/* Additional Message */}
       <div>
         <label htmlFor="message" className="label">
           Mensaje adicional <span className="font-normal text-[var(--text-muted)]">(opcional)</span>
@@ -188,12 +183,7 @@ const AppointmentForm = ({ onSubmit }) => {
         />
       </div>
 
-      {/* Submit Button */}
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="btn btn-primary btn-lg w-full"
-      >
+      <button type="submit" disabled={isSubmitting} className="btn btn-primary btn-lg w-full">
         {isSubmitting ? (
           <>
             <Loader2 size={20} className="animate-spin" />
@@ -202,16 +192,19 @@ const AppointmentForm = ({ onSubmit }) => {
         ) : (
           <>
             <Send size={20} />
-            Solicitar Cita
+            Solicitar cita
           </>
         )}
       </button>
 
-      {/* Privacy Notice */}
       <div className="flex items-start gap-2 pt-2">
         <Shield size={14} className="text-[var(--text-muted)] mt-0.5 flex-shrink-0" />
         <p className="text-xs text-[var(--text-muted)]">
-          Tus datos están seguros. Solo los usaremos para confirmar tu cita. Consulta nuestro <a href="#" className="underline hover:text-[var(--text-secondary)]">Aviso de Privacidad</a>.
+          Tus datos están seguros. Solo los usaremos para confirmar tu cita. Consulta nuestro{' '}
+          <a href="#" className="underline hover:text-[var(--text-secondary)]">
+            Aviso de Privacidad
+          </a>
+          .
         </p>
       </div>
     </form>

@@ -35,7 +35,7 @@ function App() {
               background: 'var(--bg-primary)',
               color: 'var(--text-primary)',
               border: '1px solid var(--border-light)',
-              borderRadius: '0',
+              borderRadius: '8px',
             },
           }}
         />

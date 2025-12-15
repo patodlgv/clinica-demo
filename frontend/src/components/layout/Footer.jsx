@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, Clock, Instagram, Facebook, ExternalLink } from 'lucide-react';
+import { Clock, ExternalLink, Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { CLINIC_INFO } from '../../data/mock';
 
 const Footer = () => {
@@ -8,36 +8,30 @@ const Footer = () => {
 
   return (
     <footer className="bg-[var(--bg-dark)] text-white">
-      {/* Main Footer */}
-      <div className="container py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          
-          {/* Brand Column */}
+      <div className="container py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           <div className="lg:col-span-1">
-            <Link to="/" className="inline-flex items-center gap-2 mb-6">
+            <Link to="/" className="inline-flex items-center gap-2 mb-5">
               <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
                 <span className="text-[var(--color-primary)] font-bold text-lg">Á</span>
               </div>
               <div className="flex flex-col">
-                <span className="text-lg font-semibold leading-tight">
-                  Áurea Dental
-                </span>
-                <span className="text-[10px] text-gray-400 uppercase tracking-wider">
-                  Integral
-                </span>
+                <span className="text-lg font-semibold leading-tight">Áurea Dental</span>
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider">Integral</span>
               </div>
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              Odontología estética y clínica de alto nivel. {CLINIC_INFO.yearsExperience}+ años transformando sonrisas en {CLINIC_INFO.city}.
+
+            <p className="text-gray-300/90 text-sm leading-relaxed mb-6">
+              Odontología estética y clínica de alto nivel. {CLINIC_INFO.yearsExperience}+ años transformando
+              sonrisas en {CLINIC_INFO.city}.
             </p>
-            
-            {/* Social Links */}
+
             <div className="flex gap-3">
               <a
                 href={CLINIC_INFO.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)]"
                 aria-label="Instagram"
               >
                 <Instagram size={18} />
@@ -46,7 +40,7 @@ const Footer = () => {
                 href={CLINIC_INFO.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)]"
                 aria-label="Facebook"
               >
                 <Facebook size={18} />
@@ -54,9 +48,8 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Navigation */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">
               Navegación
             </h4>
             <ul className="space-y-3">
@@ -72,7 +65,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link to="/equipo" className="text-gray-300 hover:text-white transition-colors text-sm">
-                  Equipo Médico
+                  Equipo
                 </Link>
               </li>
               <li>
@@ -82,15 +75,14 @@ const Footer = () => {
               </li>
               <li>
                 <Link to="/#agendar" className="text-gray-300 hover:text-white transition-colors text-sm">
-                  Agendar Cita
+                  Agendar cita
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">
               Contacto
             </h4>
             <ul className="space-y-4">
@@ -106,7 +98,7 @@ const Footer = () => {
               <li>
                 <a
                   href={`mailto:${CLINIC_INFO.email}`}
-                  className="flex items-start gap-3 text-gray-300 hover:text-white transition-colors"
+                  className="flex items-start gap-3 text-gray-300 hover:text-white transition-colors group"
                 >
                   <Mail size={18} className="mt-0.5 flex-shrink-0 text-[var(--color-accent)]" />
                   <span className="text-sm">{CLINIC_INFO.email}</span>
@@ -123,7 +115,7 @@ const Footer = () => {
                   <span className="text-sm">
                     {CLINIC_INFO.address}
                     <span className="inline-flex items-center gap-1 ml-2 text-[var(--color-accent)] text-xs">
-                      Cómo llegar <ExternalLink size={12} />
+                      Abrir en Maps <ExternalLink size={12} />
                     </span>
                   </span>
                 </a>
@@ -131,34 +123,29 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Hours */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">
               Horarios
             </h4>
-            <ul className="space-y-2">
-              <li className="flex items-start gap-3">
-                <Clock size={18} className="mt-0.5 flex-shrink-0 text-[var(--color-accent)]" />
-                <div className="text-sm">
-                  <p className="text-gray-300">{CLINIC_INFO.hours.weekdays}</p>
-                  <p className="text-gray-300">{CLINIC_INFO.hours.saturday}</p>
-                  <p className="text-gray-400">{CLINIC_INFO.hours.sunday}</p>
-                </div>
-              </li>
-            </ul>
-            
-            {/* Parking/Access Info */}
+            <div className="flex items-start gap-3">
+              <Clock size={18} className="mt-0.5 flex-shrink-0 text-[var(--color-accent)]" />
+              <div className="text-sm">
+                <p className="text-gray-300">{CLINIC_INFO.hours.weekdays}</p>
+                <p className="text-gray-300">{CLINIC_INFO.hours.saturday}</p>
+                <p className="text-gray-400">{CLINIC_INFO.hours.sunday}</p>
+              </div>
+            </div>
+
             <div className="mt-6 p-4 bg-white/5 rounded-lg">
-              <p className="text-xs text-gray-400">
-                <strong className="text-gray-300">Estacionamiento disponible</strong><br />
-                Acceso para personas con discapacidad
+              <p className="text-xs text-gray-300">
+                <strong className="text-white">Estacionamiento disponible</strong>
               </p>
+              <p className="text-xs text-gray-400">Acceso para personas con discapacidad</p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
       <div className="border-t border-white/10">
         <div className="container py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
@@ -181,3 +168,4 @@ const Footer = () => {
 };
 
 export default Footer;
+
