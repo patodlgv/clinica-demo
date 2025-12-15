@@ -56,13 +56,13 @@ const Header = () => {
               <span className="text-white font-bold text-lg">Á</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-lg font-semibold text-[var(--text-primary)] leading-tight">
-                Áurea Dental
-              </span>
+                <span className="text-lg font-semibold text-[var(--text-primary)] leading-tight">
+                  Áurea Dental
+                </span>
               <span className="hidden sm:block text-[10px] text-[var(--text-muted)] uppercase tracking-wider">
-                Integral
-              </span>
-            </div>
+                  Integral
+                </span>
+              </div>
           </Link>
 
           <ul className="hidden lg:flex items-center gap-2">
@@ -129,16 +129,16 @@ const Header = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary btn-sm"
-            >
-              <Calendar size={16} />
-              <span className="hidden sm:inline">Agendar</span>
+              >
+                <Calendar size={16} />
+                <span className="hidden sm:inline">Agendar</span>
             </a>
             <button
               type="button"
               className="p-2 text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 rounded-md"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-              aria-expanded={mobileMenuOpen}
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+                aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -161,12 +161,12 @@ const Header = () => {
           mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'
         }`}
         style={{ top: `${HEADER_HEIGHT_PX}px` }}
-      >
-        <div className="container py-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-            <a
-              href={calendlyHref}
-              target="_blank"
+        >
+          <div className="container py-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <a
+                href={calendlyHref}
+                target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary w-full justify-center"
               onClick={() => setMobileMenuOpen(false)}
