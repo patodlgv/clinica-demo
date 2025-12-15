@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Check, Loader2 } from 'lucide-react';
+import { Send, Check, Loader2, Shield } from 'lucide-react';
 import { CONSULTATION_REASONS, TIME_PREFERENCES } from '../../data/mock';
 import { toast } from 'sonner';
 
@@ -24,8 +24,8 @@ const AppointmentForm = ({ onSubmit }) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate API call - will be replaced with real backend
     try {
+      // Simulate API call - will be replaced with real backend
       await new Promise(resolve => setTimeout(resolve, 1500));
       
       if (onSubmit) {
@@ -33,8 +33,8 @@ const AppointmentForm = ({ onSubmit }) => {
       }
       
       setIsSubmitted(true);
-      toast.success('¡Solicitud enviada con éxito!', {
-        description: 'Nos pondremos en contacto contigo pronto.'
+      toast.success('¡Solicitud enviada!', {
+        description: 'Te contactaremos pronto para confirmar.'
       });
       
       // Reset form after delay
@@ -48,7 +48,7 @@ const AppointmentForm = ({ onSubmit }) => {
           message: ''
         });
         setIsSubmitted(false);
-      }, 3000);
+      }, 4000);
     } catch (error) {
       toast.error('Error al enviar', {
         description: 'Por favor intenta nuevamente.'
@@ -60,13 +60,16 @@ const AppointmentForm = ({ onSubmit }) => {
 
   if (isSubmitted) {
     return (
-      <div className="bg-[var(--bg-secondary)] p-8 text-center">
+      <div className="text-center py-8">
         <div className="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
           <Check size={32} className="text-green-600" />
         </div>
-        <h3 className="heading-2 mb-2">¡Solicitud Recibida!</h3>
-        <p className="body-regular">
-          Gracias por contactarnos. Un miembro de nuestro equipo se comunicará contigo en breve para confirmar tu cita.
+        <h3 className="text-h4 mb-2">¡Solicitud recibida!</h3>
+        <p className="text-body-sm mb-4">
+          Gracias por contactarnos. Te llamaremos o enviaremos un WhatsApp en las próximas horas para confirmar tu cita.
+        </p>
+        <p className="text-xs text-[var(--text-muted)]">
+          Si es urgente, llámanos directamente.
         </p>
       </div>
     );
@@ -76,8 +79,8 @@ const AppointmentForm = ({ onSubmit }) => {
     <form onSubmit={handleSubmit} className="space-y-5">
       {/* Name */}
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-[var(--text-primary)] mb-2">
-          Nombre completo *
+        <label htmlFor="name" className="label">
+          Nombre completo
         </label>
         <input
           type="text"
@@ -86,16 +89,16 @@ const AppointmentForm = ({ onSubmit }) => {
           value={formData.name}
           onChange={handleChange}
           required
-          className="w-full px-4 py-3 bg-[var(--bg-primary)] border border-[var(--border-medium)] text-[var(--text-primary)] placeholder:text-[var(--text-light)] focus:border-[var(--text-primary)] transition-colors"
-          placeholder="Tu nombre"
+          className="input"
+          placeholder="¿Cómo te llamas?"
         />
       </div>
 
       {/* Phone & Email row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-[var(--text-primary)] mb-2">
-            Teléfono *
+          <label htmlFor="phone" className="label">
+            Teléfono / WhatsApp
           </label>
           <input
             type="tel"
@@ -104,13 +107,13 @@ const AppointmentForm = ({ onSubmit }) => {
             value={formData.phone}
             onChange={handleChange}
             required
-            className="w-full px-4 py-3 bg-[var(--bg-primary)] border border-[var(--border-medium)] text-[var(--text-primary)] placeholder:text-[var(--text-light)] focus:border-[var(--text-primary)] transition-colors"
+            className="input"
             placeholder="81 1234 5678"
           />
         </div>
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-[var(--text-primary)] mb-2">
-            Email *
+          <label htmlFor="email" className="label">
+            Email
           </label>
           <input
             type="email"
@@ -119,7 +122,7 @@ const AppointmentForm = ({ onSubmit }) => {
             value={formData.email}
             onChange={handleChange}
             required
-            className="w-full px-4 py-3 bg-[var(--bg-primary)] border border-[var(--border-medium)] text-[var(--text-primary)] placeholder:text-[var(--text-light)] focus:border-[var(--text-primary)] transition-colors"
+            className="input"
             placeholder="tu@email.com"
           />
         </div>
@@ -127,8 +130,8 @@ const AppointmentForm = ({ onSubmit }) => {
 
       {/* Reason */}
       <div>
-        <label htmlFor="reason" className="block text-sm font-medium text-[var(--text-primary)] mb-2">
-          Motivo de consulta *
+        <label htmlFor="reason" className="label">
+          ¿Qué te gustaría atender?
         </label>
         <select
           id="reason"
@@ -136,7 +139,7 @@ const AppointmentForm = ({ onSubmit }) => {
           value={formData.reason}
           onChange={handleChange}
           required
-          className="w-full px-4 py-3 bg-[var(--bg-primary)] border border-[var(--border-medium)] text-[var(--text-primary)] focus:border-[var(--text-primary)] transition-colors appearance-none cursor-pointer"
+          className="input select"
         >
           <option value="">Selecciona una opción</option>
           {CONSULTATION_REASONS.map((reason) => (
@@ -149,8 +152,8 @@ const AppointmentForm = ({ onSubmit }) => {
 
       {/* Time Preference */}
       <div>
-        <label htmlFor="timePreference" className="block text-sm font-medium text-[var(--text-primary)] mb-2">
-          Preferencia de horario *
+        <label htmlFor="timePreference" className="label">
+          Preferencia de horario
         </label>
         <select
           id="timePreference"
@@ -158,7 +161,7 @@ const AppointmentForm = ({ onSubmit }) => {
           value={formData.timePreference}
           onChange={handleChange}
           required
-          className="w-full px-4 py-3 bg-[var(--bg-primary)] border border-[var(--border-medium)] text-[var(--text-primary)] focus:border-[var(--text-primary)] transition-colors appearance-none cursor-pointer"
+          className="input select"
         >
           <option value="">Selecciona una opción</option>
           {TIME_PREFERENCES.map((time) => (
@@ -171,8 +174,8 @@ const AppointmentForm = ({ onSubmit }) => {
 
       {/* Additional Message */}
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-[var(--text-primary)] mb-2">
-          Mensaje adicional (opcional)
+        <label htmlFor="message" className="label">
+          Mensaje adicional <span className="font-normal text-[var(--text-muted)]">(opcional)</span>
         </label>
         <textarea
           id="message"
@@ -180,8 +183,8 @@ const AppointmentForm = ({ onSubmit }) => {
           value={formData.message}
           onChange={handleChange}
           rows={3}
-          className="w-full px-4 py-3 bg-[var(--bg-primary)] border border-[var(--border-medium)] text-[var(--text-primary)] placeholder:text-[var(--text-light)] focus:border-[var(--text-primary)] transition-colors resize-none"
-          placeholder="¿Hay algo más que debamos saber?"
+          className="input resize-none"
+          placeholder="¿Algo más que debamos saber?"
         />
       </div>
 
@@ -189,24 +192,28 @@ const AppointmentForm = ({ onSubmit }) => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full btn-primary py-4 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="btn btn-primary btn-lg w-full"
       >
         {isSubmitting ? (
           <>
-            <Loader2 size={18} className="animate-spin" />
+            <Loader2 size={20} className="animate-spin" />
             Enviando...
           </>
         ) : (
           <>
-            <Send size={18} />
+            <Send size={20} />
             Solicitar Cita
           </>
         )}
       </button>
 
-      <p className="body-small text-center">
-        Al enviar este formulario, aceptas que nos comuniquemos contigo para confirmar tu cita.
-      </p>
+      {/* Privacy Notice */}
+      <div className="flex items-start gap-2 pt-2">
+        <Shield size={14} className="text-[var(--text-muted)] mt-0.5 flex-shrink-0" />
+        <p className="text-xs text-[var(--text-muted)]">
+          Tus datos están seguros. Solo los usaremos para confirmar tu cita. Consulta nuestro <a href="#" className="underline hover:text-[var(--text-secondary)]">Aviso de Privacidad</a>.
+        </p>
+      </div>
     </form>
   );
 };
